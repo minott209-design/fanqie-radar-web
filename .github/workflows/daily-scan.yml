@@ -30,9 +30,11 @@ jobs:
         run: python merge_snapshots.py data
 
       - name: commit and push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "fanqie-bot"
           git config user.email "fanqie-bot@users.noreply.github.com"
           git add data/today.json data/yesterday.json data/fanqie_*.json
           git commit -m "scan: daily update $(date -u +%Y%m%d)" || echo "no changes"
-          git push
+          git push origin HEAD:main
